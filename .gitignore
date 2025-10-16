@@ -1,0 +1,14 @@
+# Terraform state and variables
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Terraform local setup files
+.terraform/
+*.tfplan
+
+# Ansible inventory
+inventory.ini
+
+# Node.js dependencies (if you were to install them locally)
+node_modules/

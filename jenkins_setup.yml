@@ -1,0 +1,34 @@
+---
+- name: Configure Jenkins Server
+  hosts: jenkins
+  become: yes # Run commands with sudo
+  tasks:
+    - name: Install Git
+      yum:
+        name: git
+        state: present
+
+    - name: Add kubernetes repo
+      yum_repository:
+        name: kubernetes
+        description: Kubernetes
+        baseurl: https://pkgs.k8s.io/core:/stable:/v1.28/rpm/
+        gpgkey: https://pkgs.k8s.io/core:/stable:/v1.28/rpm/repodata/repomd.xml.key
+        enabled: yes
+        gpgcheck: yes
+
+    - name: Install kubectl
+      yum:
+        name: kubectl
+        state: present
+
+    - name: Ensure jenkins user is in the docker group
+      user:
+        name: jenkins
+        groups: docker
+        append: yes
+
+    - name: Restart Jenkins to apply group changes
+      service:
+        name: jenkins
+        state: restarted

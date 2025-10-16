@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+spec:
+  type: NodePort # Use NodePort to easily access it
+  selector:
+    app: myapp
+    color: blue # Initially points to blue
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080

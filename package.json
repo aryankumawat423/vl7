@@ -1,0 +1,12 @@
+{
+  "name": "blue-green-app",
+  "version": "1.0.0",
+  "description": "A simple app for blue-green deployment",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1"
+  }
+}
